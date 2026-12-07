@@ -403,6 +403,102 @@
       color: #fff0f5;
     }
 
+    /* Page 4: Cute Punchable Chibi Character */
+    .punch-stage {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 182, 203, 0.25);
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hit-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffd1df;
+      background: rgba(255, 77, 121, 0.2);
+      border: 1px solid rgba(255, 133, 166, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .avatar-target {
+      width: 195px;
+      height: 235px;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      transition: transform 0.12s ease;
+    }
+
+    .chibi-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+    }
+
+    .bonk-pop {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 30px;
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+      transition: all 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 4;
+    }
+
+    .bonk-pop.show {
+      opacity: 1;
+      transform: scale(1.25) rotate(14deg);
+    }
+
+    .avatar-target.hit-shake {
+      animation: avatarBonk 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes avatarBonk {
+      0% { transform: scale(1) rotate(0deg) translateY(0); }
+      20% { transform: scale(0.9) rotate(-10deg) translateX(-6px); }
+      45% { transform: scale(1.05) rotate(10deg) translateX(6px); }
+      70% { transform: scale(0.96) rotate(-5deg); }
+      100% { transform: scale(1) rotate(0deg) translateY(0); }
+    }
+
+    .punch-reaction {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffe4ec;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.7;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-forgive {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+      font-size: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
     /* Game 3: Love Luck Draw */
     .luck-box {
       background: rgba(0, 0, 0, 0.28);
@@ -531,9 +627,10 @@
   <div class="card">
     <!-- Top Page Indicator -->
     <div class="top-bar">
-      <span id="pageCounterText">Page 1 / 5</span>
+      <span id="pageCounterText">Page 1 / 6</span>
       <div class="page-dots" id="pageDots">
         <span class="dot active"></span>
+        <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
@@ -672,7 +769,7 @@
       <div class="tease-text" id="teaseText">“မချစ်ဘူး” ဆိုတဲ့ ခလုတ်ကို နှိပ်ကြည့်လေ ရရင်ပေါ့ 🤭</div>
 
       <div class="confess-list">
-        <!-- Q1: Multiple Choice (Correct: အင်း အေးလို့ပြောတာ) -->
+        <!-- Q1: Multiple Choice -->
         <div class="confess-item" style="cursor: default;">
           <div class="confess-q" style="cursor: pointer;" onclick="toggleConfess(0)">
             <span>၁။ သဲ စိတ်ကောက်ရင် ကို အကြောက်ဆုံးက ဘာလဲ?</span>
@@ -694,7 +791,7 @@
           </div>
         </div>
 
-        <!-- Q2: Multiple Choice (Correct: Sweetie) -->
+        <!-- Q2: Multiple Choice -->
         <div class="confess-item" style="cursor: default;">
           <div class="confess-q" style="cursor: pointer;" onclick="toggleConfess(1)">
             <span>၂။ ကို့အကြိုက်ဆုံးအရာက ဘာလဲ?</span>
@@ -716,7 +813,7 @@
           </div>
         </div>
 
-        <!-- Q3: Choice Question (No right/wrong answer) -->
+        <!-- Q3: Choice Question -->
         <div class="confess-item" style="cursor: default;">
           <div class="confess-q" style="cursor: pointer;" onclick="toggleConfess(2)">
             <span>၃။ ကလေး ဘယ်နှစ်ယောက်မွေးချင်လဲ?</span>
@@ -739,13 +836,155 @@
         </div>
       </div>
 
-      <button onclick="goToPage(4)">နောက်စာမျက်နှာ (ကံစမ်းမဲ) သို့ →</button>
+      <button onclick="goToPage(4)">နောက်စာမျက်နှာ (စိတ်ပြေစေဖို့) သို့ →</button>
       <button class="btn-ghost" onclick="goToPage(2)">← နှင်းဆီပန်း စာမျက်နှာသို့</button>
     </div>
 
-    <!-- PAGE 4: Mini-Game 3 (Love Luck Draw) -->
+    <!-- PAGE 4: Realistic-Styled Portrait Character Punching Page (Self-contained SVG) -->
     <div class="page" id="page-4">
-      <div class="step-tag">Page 4 • 1,000 Days Love Luck</div>
+      <div class="step-tag">Page 4 • စိတ်တိုရင် ကိုယ့်ကို ထုလိုက် 🥊</div>
+      <div class="mini-title">သဲ စိတ်တိုနေရင် ကို့ပုံတူလေးကို စိတ်ကြိုက် ရိုက်/ထုလိုက်ပါ 😜</div>
+
+      <div class="punch-stage">
+        <div class="hit-badge" id="hitCounterText">ထုပြီးသား အကြိမ်ရေ: 0 ချက် 🥊</div>
+
+        <div class="avatar-target" id="avatarTarget" onclick="hitAvatar()" role="button" tabindex="0" aria-label="ကိုယ့်ပုံတူ Character ကို ထုရန်">
+          <!-- Semi-Realistic Illustrated Portrait Character (Natural proportions, shaded lavender t-shirt, dark denim jeans, realistic facial shading) -->
+          <svg class="chibi-svg" viewBox="0 0 220 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="realSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5cba7" />
+                <stop offset="55%" stop-color="#e5b088" />
+                <stop offset="100%" stop-color="#c98d63" />
+              </linearGradient>
+              <radialGradient id="faceHighlight" cx="45%" cy="38%" r="55%">
+                <stop offset="0%" stop-color="#ffe0c6" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#c98d63" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="realShirt" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ccc7e8" />
+                <stop offset="55%" stop-color="#aba4d4" />
+                <stop offset="100%" stop-color="#7c73b0" />
+              </linearGradient>
+              <linearGradient id="realJeans" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="45%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="realHair" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2c2623" />
+                <stop offset="65%" stop-color="#181412" />
+                <stop offset="100%" stop-color="#0a0807" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ground Shadow -->
+            <ellipse cx="110" cy="260" rx="48" ry="8" fill="rgba(0,0,0,0.48)" />
+
+            <!-- Shoes -->
+            <path d="M77 245 C77 240, 102 240, 103 247 L103 255 L76 255 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M117 247 C118 240, 143 240, 143 245 L144 255 L117 255 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+
+            <!-- Dark Jeans with Shading & Fold Lines -->
+            <path d="M84 180 L81 246 L101 246 L107 202 L113 202 L119 246 L139 246 L136 180 Z" fill="url(#realJeans)" stroke="#090d16" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M91 186 L90 238 M129 186 L130 238 M86 193 Q96 196 100 189 M134 193 Q124 196 120 189" stroke="#64748b" stroke-width="1.1" stroke-opacity="0.55" fill="none" stroke-linecap="round"/>
+
+            <!-- Left Arm (Natural hang) -->
+            <path d="M75 130 C64 148, 66 172, 84 186" stroke="url(#realSkin)" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M75 130 C64 148, 66 172, 84 186" stroke="#8a5634" stroke-width="1.4" stroke-opacity="0.35" stroke-linecap="round" fill="none"/>
+
+            <!-- Right Arm (Natural hang / hand near pocket) -->
+            <path d="M145 130 C156 148, 154 172, 138 186" stroke="url(#realSkin)" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M145 130 C156 148, 154 172, 138 186" stroke="#8a5634" stroke-width="1.4" stroke-opacity="0.35" stroke-linecap="round" fill="none"/>
+
+            <!-- Shaded Lavender T-Shirt with Fabric Creases -->
+            <path d="M75 124 C75 118, 93 114, 110 114 C127 114, 145 118, 145 124 L154 144 L141 151 L138 184 L82 184 L79 151 L66 144 Z" fill="url(#realShirt)" stroke="#3b3561" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Collar Ribbing & Fabric Folds -->
+            <path d="M95 115 Q110 127 125 115" fill="none" stroke="#3b3561" stroke-width="2" stroke-linecap="round"/>
+            <path d="M88 134 Q96 154 92 178 M132 134 Q124 154 128 178 M104 138 L103 162" stroke="#5d558a" stroke-width="1.1" stroke-opacity="0.45" fill="none" stroke-linecap="round"/>
+
+            <!-- Neck with Chin Shadow -->
+            <rect x="100" y="102" width="20" height="17" rx="6" fill="url(#realSkin)"/>
+            <path d="M100 105 Q110 114 120 105 L120 113 Q110 119 100 113 Z" fill="#9c633e" opacity="0.35"/>
+
+            <!-- Ears -->
+            <ellipse cx="71" cy="76" rx="6.5" ry="11" fill="url(#realSkin)" stroke="#9c633e" stroke-width="1.3"/>
+            <path d="M71 71 Q68 76 71 81" stroke="#8a5634" stroke-width="1.1" fill="none"/>
+            <ellipse cx="149" cy="76" rx="6.5" ry="11" fill="url(#realSkin)" stroke="#9c633e" stroke-width="1.3"/>
+            <path d="M149 71 Q152 76 149 81" stroke="#8a5634" stroke-width="1.1" fill="none"/>
+
+            <!-- Natural Proportioned Head & Jawline -->
+            <path d="M74 62 C74 32, 90 22, 110 22 C130 22, 146 32, 146 62 C146 82, 138 96, 124 104 C115 109, 105 109, 96 104 C82 96, 74 82, 74 62 Z" fill="url(#realSkin)" stroke="#8a5634" stroke-width="1.5"/>
+            <path d="M74 62 C74 32, 90 22, 110 22 C130 22, 146 32, 146 62 C146 82, 138 96, 124 104 C115 109, 105 109, 96 104 C82 96, 74 82, 74 62 Z" fill="url(#faceHighlight)"/>
+
+            <!-- Short Styled Natural Dark Hair -->
+            <path d="M73 64 C71 36, 86 18, 110 18 C134 18, 149 36, 147 64 C145 50, 138 42, 128 43 C118 35, 106 42, 96 38 C86 42, 78 48, 73 64 Z" fill="url(#realHair)"/>
+            <path d="M84 32 Q105 24 128 31 M94 26 Q112 21 124 27" stroke="#524842" stroke-width="1.1" stroke-opacity="0.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Subtle Nose Bridge & Tip -->
+            <path d="M110 66 L108 80 Q110 83 113 81" stroke="#9c633e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- EXPRESSION 1: Calm / Realistic Portrait Face -->
+            <g id="faceNormal">
+              <!-- Natural Eyebrows -->
+              <path d="M84 61 Q92 57 100 60" stroke="#241d1a" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              <path d="M120 60 Q128 57 136 61" stroke="#241d1a" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              <!-- Realistic Eyes with Iris & Catchlight -->
+              <ellipse cx="92" cy="69" rx="6.5" ry="4.2" fill="#fff" stroke="#3b281e" stroke-width="1.2"/>
+              <circle cx="92" cy="69" r="3.1" fill="#2c1d16"/>
+              <circle cx="93.2" cy="67.8" r="1" fill="#fff"/>
+
+              <ellipse cx="128" cy="69" rx="6.5" ry="4.2" fill="#fff" stroke="#3b281e" stroke-width="1.2"/>
+              <circle cx="128" cy="69" r="3.1" fill="#2c1d16"/>
+              <circle cx="129.2" cy="67.8" r="1" fill="#fff"/>
+
+              <!-- Natural Relaxed Mouth -->
+              <path d="M101 90 Q110 94 119 90" stroke="#8c4a3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- EXPRESSION 2: Hit / Wincing Portrait Face -->
+            <g id="faceHit" style="display: none;">
+              <path d="M83 58 L100 63" stroke="#241d1a" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M137 58 L120 63" stroke="#241d1a" stroke-width="2.3" stroke-linecap="round"/>
+              <!-- Wincing Eyes -->
+              <path d="M85 69 Q92 65 99 70" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M121 70 Q128 65 135 69" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Ouch Expression -->
+              <path d="M102 91 Q110 86 118 91 Q110 96 102 91 Z" fill="#b84a4a" stroke="#7c2d2d" stroke-width="1.3"/>
+              <!-- Subtle Plaster / Band-aid -->
+              <g transform="translate(125, 81) rotate(-16)">
+                <rect x="0" y="0" width="14" height="7" rx="2.5" fill="#e8c396" stroke="#9c633e" stroke-width="1"/>
+                <line x1="5" y1="1" x2="5" y2="6" stroke="#9c633e" stroke-width="0.9"/>
+                <line x1="9" y1="1" x2="9" y2="6" stroke="#9c633e" stroke-width="0.9"/>
+              </g>
+            </g>
+
+            <!-- EXPRESSION 3: Warm Smile Face -->
+            <g id="faceHappy" style="display: none;">
+              <path d="M84 60 Q92 56 100 59" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M120 59 Q128 56 136 60" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M85 70 Q92 65 99 70" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M121 70 Q128 65 135 70" stroke="#241d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M100 89 Q110 98 120 89" stroke="#8c4a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <span class="bonk-pop" id="bonkPop">💥</span>
+        </div>
+
+        <div class="punch-reaction" id="punchReaction">
+          ပုံတူ Character လေးကို နှိပ်ပြီး ရိုက်လို့ ထုလို့ ရတယ်နော်... အပြင်မှာတော့ အရမ်းမရိုက်နဲ့ 😂
+        </div>
+      </div>
+
+      <button type="button" class="btn-forgive" onclick="forgiveMe()">စိတ်ပြေသွားပြီ 😘</button>
+      <button type="button" onclick="goToPage(5)" style="margin-bottom: 10px;">နောက်စာမျက်နှာ (ကံစမ်းမဲ) သို့ →</button>
+      <button type="button" class="btn-ghost" onclick="goToPage(3)">← ရှေ့စာမျက်နှာသို့</button>
+    </div>
+
+    <!-- PAGE 5: Mini-Game 3 (Love Luck Draw) -->
+    <div class="page" id="page-5">
+      <div class="step-tag">Page 5 • 1,000 Days Love Luck</div>
       <div class="mini-title">ရက်ပေါင်း ၁,၀၀၀ အထူး ကံစမ်းမဲ နှိုက်ကြည့်ပါ 🎲</div>
 
       <div class="luck-box">
@@ -754,13 +993,13 @@
       </div>
 
       <button onclick="drawLuck()" style="margin-bottom: 10px;">ကံစမ်းမဲ နှိုက်မယ် 🍀</button>
-      <button onclick="goToPage(5)">နောက်ဆုံး စာလွှာ စာမျက်နှာသို့ ♥️</button>
-      <button class="btn-ghost" onclick="goToPage(3)">← ရှေ့စာမျက်နှာသို့</button>
+      <button onclick="goToPage(6)">နောက်ဆုံး စာလွှာ စာမျက်နှာသို့ ♥️</button>
+      <button class="btn-ghost" onclick="goToPage(4)">← ရှေ့စာမျက်နှာသို့</button>
     </div>
 
-    <!-- PAGE 5: Final Stylized Burmese Letter -->
-    <div class="page" id="page-5">
-      <div class="step-tag">Page 5 • Final Letter</div>
+    <!-- PAGE 6: Final Stylized Burmese Letter -->
+    <div class="page" id="page-6">
+      <div class="step-tag">Page 6 • Final Letter</div>
       <div class="letter-card">
         <div class="letter-header">
           <div class="letter-title">❀ ရက်ပေါင်း ၁,၀၀၀ ပြည့် နှလုံးသားစာလွှာ ❀</div>
@@ -793,7 +1032,7 @@
 
   <script>
     const startDate = new Date("2024-03-11T00:00:00").getTime();
-    const totalPages = 5;
+    const totalPages = 6;
     let currentPage = 1;
 
     function updateCounter() {
@@ -844,7 +1083,7 @@
       });
 
       if (pageNum === 2) spawnParticles("🌹", 12);
-      if (pageNum === 5) spawnParticles("❤️", 20);
+      if (pageNum === 6) spawnParticles("❤️", 20);
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -911,6 +1150,58 @@
       btn.style.background = "rgba(255, 77, 121, 0.25)";
       document.getElementById("quiz-res-" + qIdx).textContent = msg;
       spawnParticles("❤️", 6);
+    }
+
+    /* Page 4: Punchable Chibi Character Logic */
+    let hitCount = 0;
+    let resetFaceTimer = null;
+    const hitLines = [
+      "အား... ဖြည်းဖြည်းရိုက်ပါ သဲရယ် 😣",
+      "နာတယ်... ဒါပေမဲ့ သဲစိတ်ပြေရင် ပြီးရော 🤕♥️",
+      "အားကြီးနဲ့ မရိုက်နဲ့လေ... နာတယ် သဲရယ် 😂",
+      "ဟီး... ထုလို့ဝရင် “စိတ်ပြေသွားပြီ” နှိပ်လိုက်တော့နော် 🥺",
+      "ရိုက်လည်း ချစ်နေမှာပဲ... ဘယ်ပြေးလို့ရမှာလဲ 😘"
+    ];
+    const bonkIcons = ["💥", "💫", "😵‍💫", "🥊", "💢"];
+
+    function setCharFace(mode) {
+      document.getElementById("faceNormal").style.display = mode === "normal" ? "block" : "none";
+      document.getElementById("faceHit").style.display = mode === "hit" ? "block" : "none";
+      document.getElementById("faceHappy").style.display = mode === "happy" ? "block" : "none";
+    }
+
+    function hitAvatar() {
+      hitCount++;
+      document.getElementById("hitCounterText").textContent = `ထုပြီးသား အကြိမ်ရေ: ${hitCount} ချက် 🥊`;
+
+      const target = document.getElementById("avatarTarget");
+      const pop = document.getElementById("bonkPop");
+      const reaction = document.getElementById("punchReaction");
+
+      setCharFace("hit");
+      clearTimeout(resetFaceTimer);
+      resetFaceTimer = setTimeout(() => {
+        setCharFace("normal");
+      }, 900);
+
+      pop.textContent = bonkIcons[(hitCount - 1) % bonkIcons.length];
+      pop.classList.add("show");
+
+      target.classList.remove("hit-shake");
+      void target.offsetWidth;
+      target.classList.add("hit-shake");
+
+      reaction.textContent = hitLines[(hitCount - 1) % hitLines.length];
+
+      setTimeout(() => pop.classList.remove("show"), 320);
+    }
+
+    function forgiveMe() {
+      clearTimeout(resetFaceTimer);
+      setCharFace("happy");
+      document.getElementById("punchReaction").innerHTML =
+        "အမလေး... စိတ်ပြေသွားပြီဆိုလို့ အရမ်းပျော်သွားပြီ သဲရယ် 🥰♥️";
+      spawnParticles("❤️", 12);
     }
 
     const fortunes = [
